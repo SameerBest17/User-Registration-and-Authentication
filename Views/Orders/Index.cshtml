@@ -1,0 +1,19 @@
+﻿<h2>Orders Page</h2>
+
+<p>You are logged in successfully 🎉</p>
+
+<h3>Your Roles</h3>
+<ul>
+    @foreach (var role in ViewBag.Roles)
+    {
+        <li>@role</li>
+    }
+</ul>
+
+<h3>Your Claims</h3>
+<ul>
+    @foreach (var claim in ViewBag.Claims)
+    {
+        <li>@claim</li>
+    }
+</ul>

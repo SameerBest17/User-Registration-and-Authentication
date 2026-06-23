@@ -1,0 +1,36 @@
+﻿@model LoginViewModel
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Message"]
+    </div>
+}
+
+<form asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+    </div>
+
+    <div>
+        <label>Remember Me</label>
+        <input asp-for="RememberMe" type="checkbox" />
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p>
+        Don't have an account?
+        <a asp-controller="Account" asp-action="Register">Register here</a>
+    </p>
+</form>
